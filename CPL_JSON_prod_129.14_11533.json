@@ -1,0 +1,303 @@
+{
+    "components": [
+        {
+            "mcf.components.retrieve.nbaretrievedata.NBARetrieveData": {
+                "Union": [
+                    {
+                        "model_id": "7849"
+                    }
+                ],
+                "custom_attr_keys": [
+                    "ca_dsnp_ind",
+                    "contract_number",
+                    "dia_elig_ind",
+                    "hhv_elig_ind",
+                    "hra_elig_ind",
+                    "awv_ape_elig_ind",
+                    "ps_elig_ind",
+                    "colo_elig_ind",
+                    "opt_in_elig_ind",
+                    "all_vax_elig_ind",
+                    "diabetes_ind",
+                    "group_type",
+                    "market",
+                    "member_id",
+                    "pbp",
+                    "psuid",
+                    "segment_status"
+                ],
+                "properties": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "mcf.components.filter.nbaexclusionstypefilter.NbaExclusionsTypeFilter": {
+                "exclusions_config": [
+                    {
+                        "nba_exclusion_name": "HCB- Global Exclusion",
+                        "sql_query": "select distinct individual_id from anbc-hcb-prod.cpl_byod_aet_hcb_prod.Exclude_Member_communication"
+                    },
+                    {
+                        "nba_exclusion_name": "IVL",
+                        "sql_query": "select distinct indiv_id as individual_id from anbc-hcb-prod.insights_share_hcb_prod.v_enriched_membership where TRIM(lob_cd) = 'Commercial' and upper(trim(indiv_anlytcs_id_src))= 'HRP' and upper(trim(cust_subseg_cd)) IN ('CBH','CBI') AND DATE(bus_exp_dt)>=CURRENT_DATE AND DATE(covg_exp_dt)>=CURRENT_DATE AND DATE(covg_eff_dt)<=CURRENT_DATE AND DATE(bus_eff_dt)<=CURRENT_DATE AND test_mbr_ind = 'N' AND indiv_id IS NOT NULL AND TRIM(prod_type_cd)='M' AND TRIM(prod_ln_cd)!='S2'"
+                    },
+                    {
+                        "nba_exclusion_name": "Exclude_Walmart_Members",
+                        "sql_query": "select distinct individual_id from anbc-hcb-prod.cpl_aet_hcb_prod.cpl_enrich_membership where ps_unique_id='80005937'"
+                    },
+                    {
+                        "nba_exclusion_name": "Exclude_PS_CSA",
+                        "sql_query": "select distinct individual_id from anbc-hcb-prod.cpl_aet_hcb_prod.aet_cpl_ps_permissions where ps_perm_ind='N'"
+                    }
+                ]
+            }
+        },
+        {
+            "mcf.components.enrich.nbagenericenrichment.NBAGenericEnrichment": {
+                "enrich_category": [
+                    {
+                        "category": "demographics",
+                        "fields": [
+                            "birth_gender_source",
+                            "birth_date"
+                        ]
+                    },
+                    {
+                        "category": "membership",
+                        "fields": [
+                            "fund_ctg_cd",
+                            "reporting_ctg_cd",
+                            "ps_unique_id",
+                            "business_ln_cd",
+                            "plan_carrier_id",
+                            "cust_subseg_cd",
+                            "group_nbr",
+                            "product_type_cd",
+                            "product_ln_cd",
+                            "ca_hmo_ind"
+                        ]
+                    }
+                ],
+                "properties": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "mcf.components.permission.nbaprogrampermissions.NBAProgramPermissions": {
+                "channel_list": [
+                    "allied_dm",
+                    "global_sfmc_medicare_email"
+                ],
+                "properties": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "mcf.components.filter.standardcampaignexclusions.standardCampaignExclusions": {
+                "properties": {
+                    "enabled": true
+                },
+                "flag_exclusions": [
+                    "exclude_International",
+                    "exclude_JCA",
+                    "exclude_StudentHealth",
+                    "exclude_YHP",
+                    "exclude_HVs"
+                ]
+            }
+        },
+        {
+            "mcf.components.filter.nbafiltermembershipinfo.NBAFilterMembershipInfo": {
+                "properties": {
+                    "enabled": true
+                },
+                "where": "size(exclusions) ==0"
+            }
+        },
+        {
+            "mcf.components.filter.nbafiltermembershipinfo.NBAFilterMembershipInfo": {
+                "properties": {
+                    "enabled": true
+                },
+                "where": "allied_dm = true or global_sfmc_medicare_email = true"
+            }
+        },
+        {
+            "mcf.components.segmentation.nbasegmentationdata.NBASegmentationData": {
+                "segmentation": [
+                    {
+                        "Segment_ID": "1",
+                        "Segment_Name": "Final_Reminder_LT_DM_only",
+                        "where": "global_sfmc_medicare_email=false and allied_dm=true"
+                    },
+                    {
+                        "Segment_ID": "2",
+                        "Segment_Name": "Final_Reminder_LT_EM_only",
+                        "where": "global_sfmc_medicare_email=true"
+                    },
+                    {
+                        "Segment_ID": "3",
+                        "Segment_Name": "catch-all"
+                    }
+                ],
+                "properties": {
+                    "maintain_all_history": false,
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "mcf.components.filter.nbafiltermembershipinfo.NBAFilterMembershipInfo": {
+                "properties": {
+                    "enabled": true
+                },
+                "where": "(cast(segment_id as int) between 1 and 2)"
+            }
+        },
+        {
+            "mcf.components.expdesign.nbaexpdesigndata.NBAExpDesignData": {
+                "config": [
+                    {
+                        "where": "Segment_ID = 1",
+                        "test_cells": [
+                            {
+                                "test_cell_id": "Final_Reminder_LT_DM_only",
+                                "percentage": "100",
+                                "holdout": false
+                            }
+                        ],
+                        "segment_property": {
+                            "mab": {
+                                "enabled": false,
+                                "min_test_cell_pct": 5
+                            },
+                            "segment_mab": false
+                        }
+                    },
+                    {
+                        "where": "Segment_ID = 2",
+                        "test_cells": [
+                            {
+                                "test_cell_id": "Final_Reminder_LT_EM_only",
+                                "percentage": "100",
+                                "holdout": false
+                            }
+                        ],
+                        "segment_property": {
+                            "mab": {
+                                "enabled": false,
+                                "min_test_cell_pct": 5
+                            },
+                            "segment_mab": false
+                        }
+                    }
+                ],
+                "properties": {
+                    "enable_analytics": true,
+                    "other_cols": [
+                        "allied_dm",
+                        "global_sfmc_medicare_email"
+                    ],
+                    "mab": {
+                        "enable_mab": false
+                    },
+                    "maintain_history": false,
+                    "maintain_all_history": false,
+                    "enabled": true
+                },
+                "adaptive_randomization": false
+            }
+        },
+        {
+            "mcf.components.campaignconfig.nbacampaignconfigdata.NBACampaignConfigData": {
+                "config": [
+                    {
+                        "test_cell_id": "Final_Reminder_LT_DM_only",
+                        "journey_id": "J_Final_Reminder_LT_DM_only",
+                        "journey_start_date": "$$current_date",
+                        "journey": [
+                            {
+                                "allied_dm": {
+                                    "content_template": "medicare_rewards_IVL_DSNP_LT_dm",
+                                    "personalized_content": [
+                                        "ca_dsnp_ind",
+                                        "contract_number",
+                                        "dia_elig_ind",
+                                        "hhv_elig_ind",
+                                        "hra_elig_ind",
+                                        "awv_ape_elig_ind",
+                                        "ps_elig_ind",
+                                        "colo_elig_ind",
+                                        "opt_in_elig_ind",
+                                        "all_vax_elig_ind",
+                                        "diabetes_ind",
+                                        "group_type",
+                                        "market",
+                                        "member_id",
+                                        "pbp",
+                                        "psuid",
+                                        "segment_status"
+                                    ],
+                                    "individual_only_ind": "Y"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "test_cell_id": "Final_Reminder_LT_EM_only",
+                        "journey_id": "J_Final_Reminder_LT_EM_only",
+                        "journey_start_date": "$$current_date",
+                        "journey": [
+                            {
+                                "global_sfmc_medicare": {
+                                    "content_template": "medicare_rewards_IVL_DSNP_LT_email",
+                                    "personalized_content": [
+                                        "ca_dsnp_ind",
+                                        "contract_number",
+                                        "dia_elig_ind",
+                                        "hhv_elig_ind",
+                                        "hra_elig_ind",
+                                        "awv_ape_elig_ind",
+                                        "ps_elig_ind",
+                                        "colo_elig_ind",
+                                        "opt_in_elig_ind",
+                                        "all_vax_elig_ind",
+                                        "diabetes_ind",
+                                        "group_type",
+                                        "market",
+                                        "member_id",
+                                        "pbp",
+                                        "psuid",
+                                        "segment_status"
+                                    ],
+                                    "individual_only_ind": "Y",
+                                    "adapter_attributes": {
+                                        "journey_name": "P03_129_14_MEDICARE_REWARDS_HVV_JOURNEY",
+                                        "eventdefinitionkey": "APIEvent-cfc81b92-1d50-f16c-d761-9baeb835746b",
+                                        "channels": [
+                                            "email"
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "properties": {
+                    "campaign_table": "campaign",
+                    "journey_step_table": "journey_step",
+                    "nba_result_table": "nba_result",
+                    "nba_result_history_table": "nba_result_history",
+                    "campaign_run_member_journey_step_table": "campaign_run_member_journey_step",
+                    "channel_table": "channel",
+                    "enable_analytics": true,
+                    "enabled": true,
+                    "pause_on_alert": false
+                }
+            }
+        }
+    ]
+}

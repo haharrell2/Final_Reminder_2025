@@ -1,0 +1,315 @@
+2025-09-19 15:28:32,766 - DEBUG - mcf.core.runner - campaign_id: 129.15
+2025-09-19 15:28:32,767 - DEBUG - mcf.core.runner - run_id: ui_aetna_medicare_campaign_129.15_A876310_2025-09-19T15:22:20+00:00
+2025-09-19 15:28:32,767 - DEBUG - mcf.core.runner - config_file: None
+2025-09-19 15:28:32,767 - DEBUG - mcf.core.runner - Run Options: {'active_member_history': False, 'active_mmt_roster': False}
+2025-09-19 15:28:32,767 - DEBUG - mcf.core.runner - Dag_Run_Id: cpl-mcf-aet-129-15-01747a
+2025-09-19 15:28:33,452 - DEBUG - mcf.core.runner - Loading json from database
+2025-09-19 15:28:33,452 - DEBUG - mcf.utils.get_program_config - Campaign_id - '129.15' is not tagged to any program.
+2025-09-19 15:28:33,453 - INFO - mcf.core.runner - GCP Runner program_filter_config: None, program_vrsn_id: None, program_global_holdout_config: {"config":{}}
+2025-09-19 15:28:33,454 - INFO - mcf.core.runner - Currently running on 'anbc-hcb-prod' project and 'HCB' LOB with 'AET' Tenant 
+2025-09-19 15:28:33,454 - INFO - mcf.core.runner - Original exclusions 'nba_exclusions_type' list is: ['1', '4', '5']
+2025-09-19 15:28:33,454 - INFO - mcf.core.runner - Encountered 'allowed' LOB and 'Global' exclusion is eligible to be added
+2025-09-19 15:28:33,454 - INFO - mcf.core.runner - HCB-AET : Updated exclusions list with '0' Global Exclusion: ['0', '1', '4', '5']
+2025-09-19 15:28:33,455 - INFO - mcf.utils.get_exclusionstypefilter_config - exclusions id is: 0
+2025-09-19 15:28:33,455 - INFO - mcf.utils.get_exclusionstypefilter_config - query is: select nba_exclusion_name, config from cpl_nba_exclusions_type_config where is_enabled = true and id = 0
+2025-09-19 15:28:33,879 - INFO - mcf.utils.get_exclusionstypefilter_config - exclusions id is: 1
+2025-09-19 15:28:33,879 - INFO - mcf.utils.get_exclusionstypefilter_config - query is: select nba_exclusion_name, config from cpl_nba_exclusions_type_config where is_enabled = true and id = 1
+2025-09-19 15:28:34,153 - INFO - mcf.utils.get_exclusionstypefilter_config - exclusions id is: 4
+2025-09-19 15:28:34,154 - INFO - mcf.utils.get_exclusionstypefilter_config - query is: select nba_exclusion_name, config from cpl_nba_exclusions_type_config where is_enabled = true and id = 4
+2025-09-19 15:28:34,562 - INFO - mcf.utils.get_exclusionstypefilter_config - exclusions id is: 5
+2025-09-19 15:28:34,562 - INFO - mcf.utils.get_exclusionstypefilter_config - query is: select nba_exclusion_name, config from cpl_nba_exclusions_type_config where is_enabled = true and id = 5
+2025-09-19 15:28:43,268 - INFO - mcf.utils.runstats.statslogger - Current job_id: 11764
+2025-09-19 15:28:43,268 - DEBUG - mcf.core.runner - Launching Runner with job ID: 11764
+2025-09-19 15:28:43,269 - DEBUG - mcf.core.runner - ============================ Campaign component's configured - 11 ============================
+2025-09-19 15:28:43,269 - INFO - mcf.core.runner - 0: mcf.components.retrieve.nbaretrievedata.NBARetrieveData
+2025-09-19 15:28:43,269 - INFO - mcf.core.runner - 1: mcf.components.filter.nbaexclusionstypefilter.NbaExclusionsTypeFilter
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 2: mcf.components.enrich.nbagenericenrichment.NBAGenericEnrichment
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 3: mcf.components.permission.nbaprogrampermissions.NBAProgramPermissions
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 4: mcf.components.filter.standardcampaignexclusions.standardCampaignExclusions
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 5: mcf.components.filter.nbafiltermembershipinfo.NBAFilterMembershipInfo
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 6: mcf.components.filter.nbafiltermembershipinfo.NBAFilterMembershipInfo
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 7: mcf.components.segmentation.nbasegmentationdata.NBASegmentationData
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 8: mcf.components.filter.nbafiltermembershipinfo.NBAFilterMembershipInfo
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 9: mcf.components.expdesign.nbaexpdesigndata.NBAExpDesignData
+2025-09-19 15:28:43,270 - INFO - mcf.core.runner - 10: mcf.components.campaignconfig.nbacampaignconfigdata.NBACampaignConfigData
+2025-09-19 15:28:43,270 - DEBUG - mcf.utils.email.aggregationstats - Demographics query select individual_id, birth_gender_source, state_code, birth_date from cpl_sim_aet_hcb_prod.cpl_enrich_demographics_vw limit 1
+2025-09-19 15:28:49,183 - INFO - mcf.components.retrieve.nbaretrievedata - Master Model Table: master_model_table_v2
+2025-09-19 15:28:49,191 - INFO - mcf.components.filter.nbaexclusionstypefilter - JSON Configuration=
+2025-09-19 15:28:49,191 - INFO - mcf.components.filter.nbaexclusionstypefilter - {"exclusions_config": [{"nba_exclusion_name": "HCB- Global Exclusion", "sql_query": "select distinct individual_id from anbc-hcb-prod.cpl_byod_aet_hcb_prod.Exclude_Member_communication"}, {"nba_exclusion_name": "IVL", "sql_query": "select distinct indiv_id as individual_id from anbc-hcb-prod.insights_share_hcb_prod.v_enriched_membership where TRIM(lob_cd) = 'Commercial' and upper(trim(indiv_anlytcs_id_src))= 'HRP' and upper(trim(cust_subseg_cd)) IN ('CBH','CBI') AND DATE(bus_exp_dt)>=CURRENT_DATE AND DATE(covg_exp_dt)>=CURRENT_DATE AND DATE(covg_eff_dt)<=CURRENT_DATE AND DATE(bus_eff_dt)<=CURRENT_DATE AND test_mbr_ind = 'N' AND indiv_id IS NOT NULL AND TRIM(prod_type_cd)='M' AND TRIM(prod_ln_cd)!='S2'"}, {"nba_exclusion_name": "Exclude_Walmart_Members", "sql_query": "select distinct individual_id from anbc-hcb-prod.cpl_aet_hcb_prod.cpl_enrich_membership where ps_unique_id='80005937'"}, {"nba_exclusion_name": "Exclude_PS_CSA", "sql_query": "select distinct individual_id from anbc-hcb-prod.cpl_aet_hcb_prod.aet_cpl_ps_permissions where ps_perm_ind='N'"}]}
+2025-09-19 15:28:49,271 - INFO - mcf.components.enrich.nbagenericenrichment - Validating enrichment config against catalog
+2025-09-19 15:28:49,273 - DEBUG - mcf.components.enrich.nbagenericenrichment - SQL query : select * from cpl_enrich_catalog where category = 'demographics' and tenant = 'aet'
+2025-09-19 15:28:49,732 - DEBUG - mcf.components.enrich.nbagenericenrichment - SQL query : select * from cpl_enrich_catalog where category = 'membership' and tenant = 'aet'
+2025-09-19 15:28:50,167 - INFO - mcf.components.enrich.nbagenericenrichment - Enrichment config validated successfully against the catalog schema
+2025-09-19 15:28:50,176 - INFO - mcf.components.permission.nbaprogrampermissions - This session will make use of default permissions (program_id 0) because no program is tagged against the campaign JSON.
+2025-09-19 15:28:50,182 - INFO - mcf.components.filter.standardcampaignexclusions - JSON Configuration=
+2025-09-19 15:28:50,182 - INFO - mcf.components.filter.standardcampaignexclusions - {"properties": {"enabled": true}, "flag_exclusions": ["exclude_International", "exclude_JCA", "exclude_StudentHealth", "exclude_YHP", "exclude_HVs"]}
+2025-09-19 15:28:50,183 - INFO - mcf.components.filter.standardcampaignexclusions - cpl_global_exclusions_config
+2025-09-19 15:28:50,544 - INFO - mcf.components.filter.nbafiltermembershipinfo - JSON Configuration=
+2025-09-19 15:28:50,544 - INFO - mcf.components.filter.nbafiltermembershipinfo - {"properties": {"enabled": true}, "where": "size(exclusions) ==0"}
+2025-09-19 15:28:50,548 - INFO - mcf.components.filter.nbafiltermembershipinfo - JSON Configuration=
+2025-09-19 15:28:50,549 - INFO - mcf.components.filter.nbafiltermembershipinfo - {"properties": {"enabled": true}, "where": "allied_dm = true or global_sfmc_medicare_email = true"}
+2025-09-19 15:28:50,560 - INFO - mcf.components.filter.nbafiltermembershipinfo - JSON Configuration=
+2025-09-19 15:28:50,560 - INFO - mcf.components.filter.nbafiltermembershipinfo - {"properties": {"enabled": true}, "where": "(cast(segment_id as int) between 1 and 2)"}
+2025-09-19 15:28:50,573 - DEBUG - mcf.builder.builders.expdesign.modules.common.validations - Successfully validated all Json Keys!
+2025-09-19 15:28:51,925 - INFO - mcf.utils.nbaprofiler - ============================ NBARetrieveData ============================
+2025-09-19 15:28:51,926 - INFO - mcf.utils.nbaprofiler - NBARetrieveData: Transforming dataframe (sequence: 0)
+2025-09-19 15:28:59,756 - DEBUG - mcf.utils.nbaprofiler - NBARetrieveData: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBARetrieveData_11764_seq_2_tmp)
+2025-09-19 15:30:02,277 - INFO - mcf.utils.nbaprofiler - NBARetrieveData: Validating dataframe
+2025-09-19 15:30:02,278 - INFO - mcf.utils.nbaprofiler - NBARetrieveData: Current row count: [481,826]
+2025-09-19 15:30:02,279 - INFO - mcf.utils.nbaprofiler - NBARetrieveData: Status - SUCCESS
+2025-09-19 15:30:02,280 - DEBUG - mcf.utils.runstats.statslogger - NBARetrieveData: adding stats for job_id: 11764
+2025-09-19 15:30:02,698 - INFO - mcf.utils.nbaprofiler - NBARetrieveData : Execution time - [00:01:10]
+2025-09-19 15:30:02,699 - INFO - mcf.utils.nbaprofiler - ============================ NbaExclusionsTypeFilter ============================
+2025-09-19 15:30:02,700 - INFO - mcf.utils.runstats.criteria_info - The NbaExclusionsTypeFilter criteria (SQL DF query) is --> select distinct individual_id from anbc-hcb-prod.cpl_byod_aet_hcb_prod.Exclude_Member_communication
+2025-09-19 15:30:02,700 - INFO - mcf.utils.nbaprofiler - NbaExclusionsTypeFilter: Transforming dataframe (sequence: 1)
+2025-09-19 15:30:05,710 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of eligible members in nba_exclusions_type - 'HCB- Global Exclusion' is:  1 
+2025-09-19 15:30:05,721 - INFO - mcf.components.filter.nbaexclusionstypefilter - Executing exclusions_type : 'HCB- Global Exclusion'
+2025-09-19 15:30:08,530 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of records before exclusion - 481826
+2025-09-19 15:30:08,531 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records reatined after exclusion - 481826
+2025-09-19 15:30:08,532 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records dropped after exclusion - 0
+2025-09-19 15:30:14,036 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of eligible members in nba_exclusions_type - 'IVL' is:  993192 
+2025-09-19 15:30:14,047 - INFO - mcf.components.filter.nbaexclusionstypefilter - Executing exclusions_type : 'IVL'
+2025-09-19 15:30:19,088 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of records before exclusion - 481826
+2025-09-19 15:30:19,088 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records reatined after exclusion - 481826
+2025-09-19 15:30:19,090 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records dropped after exclusion - 0
+2025-09-19 15:30:23,695 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of eligible members in nba_exclusions_type - 'Exclude_Walmart_Members' is:  153503 
+2025-09-19 15:30:23,704 - INFO - mcf.components.filter.nbaexclusionstypefilter - Executing exclusions_type : 'Exclude_Walmart_Members'
+2025-09-19 15:30:30,533 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of records before exclusion - 481826
+2025-09-19 15:30:30,533 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records reatined after exclusion - 481826
+2025-09-19 15:30:30,534 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records dropped after exclusion - 0
+2025-09-19 15:30:36,332 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of eligible members in nba_exclusions_type - 'Exclude_PS_CSA' is:  4909208 
+2025-09-19 15:30:36,339 - INFO - mcf.components.filter.nbaexclusionstypefilter - Executing exclusions_type : 'Exclude_PS_CSA'
+2025-09-19 15:30:52,008 - INFO - mcf.components.filter.nbaexclusionstypefilter - Total count of records before exclusion - 481826
+2025-09-19 15:30:52,008 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records reatined after exclusion - 481503
+2025-09-19 15:30:52,010 - INFO - mcf.components.filter.nbaexclusionstypefilter - Count of records dropped after exclusion - 323
+2025-09-19 15:30:52,010 - DEBUG - mcf.utils.nbaprofiler - NbaExclusionsTypeFilter: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NbaExclusionsTypeFilter_11764_seq_3_tmp)
+2025-09-19 15:31:36,506 - INFO - mcf.utils.nbaprofiler - NbaExclusionsTypeFilter: Validating dataframe
+2025-09-19 15:31:36,506 - INFO - mcf.utils.nbaprofiler - NbaExclusionsTypeFilter: Current row count: [481,503] Previous row count: [481,826]
+2025-09-19 15:31:36,507 - INFO - mcf.utils.nbaprofiler - NbaExclusionsTypeFilter: Status - SUCCESS
+2025-09-19 15:31:36,508 - DEBUG - mcf.utils.runstats.statslogger - NbaExclusionsTypeFilter: adding stats for job_id: 11764
+2025-09-19 15:31:36,941 - INFO - mcf.utils.nbaprofiler - NbaExclusionsTypeFilter : Execution time - [00:01:33]
+2025-09-19 15:31:36,942 - INFO - mcf.utils.nbaprofiler - ============================ NBAGenericEnrichment ============================
+2025-09-19 15:31:36,943 - INFO - mcf.utils.nbaprofiler - NBAGenericEnrichment: Transforming dataframe (sequence: 2)
+2025-09-19 15:31:36,943 - DEBUG - mcf.components.enrich.nbagenericenrichment - executing: mcf.components.enrich.nbagenericenrichment
+2025-09-19 15:31:36,945 - DEBUG - mcf.components.enrich.nbagenericenrichment - SQL query : select * from cpl_enrich_catalog where category = 'demographics' and tenant = 'aet'
+2025-09-19 15:31:37,735 - DEBUG - mcf.components.enrich.nbagenericenrichment - SQL query : select * from cpl_enrich_catalog where category = 'membership' and tenant = 'aet'
+2025-09-19 15:31:38,586 - DEBUG - mcf.utils.nbaprofiler - NBAGenericEnrichment: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBAGenericEnrichment_11764_seq_4_tmp)
+2025-09-19 15:32:29,133 - INFO - mcf.utils.nbaprofiler - NBAGenericEnrichment: Validating dataframe
+2025-09-19 15:32:29,133 - INFO - mcf.utils.nbaprofiler - NBAGenericEnrichment: Current row count: [481,503] Previous row count: [481,503]
+2025-09-19 15:32:29,134 - INFO - mcf.utils.nbaprofiler - NBAGenericEnrichment: Status - SUCCESS
+2025-09-19 15:32:29,135 - DEBUG - mcf.utils.runstats.statslogger - NBAGenericEnrichment: adding stats for job_id: 11764
+2025-09-19 15:32:29,553 - INFO - mcf.utils.nbaprofiler - NBAGenericEnrichment : Execution time - [00:00:52]
+2025-09-19 15:32:29,553 - INFO - mcf.utils.nbaprofiler - ============================ NBAProgramPermissions ============================
+2025-09-19 15:32:29,555 - INFO - mcf.utils.nbaprofiler - NBAProgramPermissions: Transforming dataframe (sequence: 3)
+2025-09-19 15:32:29,555 - INFO - mcf.components.permission.nbaprogrampermissions - Instantiating - Permissions enrichment.
+2025-09-19 15:32:29,781 - DEBUG - mcf.components.permission.utils.nbaprogrampermissionshelper - channel_list: 
+2025-09-19 15:32:29,782 - DEBUG - mcf.components.permission.utils.nbaprogrampermissionshelper - programid_list: 
+2025-09-19 15:32:41,954 - INFO - mcf.components.permission.nbaprogrampermissions - Complete - Permissions enrichment.
+2025-09-19 15:32:41,954 - DEBUG - mcf.utils.nbaprofiler - NBAProgramPermissions: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBAProgramPermissions_11764_seq_5_tmp)
+2025-09-19 15:33:13,757 - INFO - mcf.utils.nbaprofiler - NBAProgramPermissions: Validating dataframe
+2025-09-19 15:33:13,757 - INFO - mcf.utils.nbaprofiler - NBAProgramPermissions: Current row count: [481,503] Previous row count: [481,503]
+2025-09-19 15:33:13,758 - INFO - mcf.utils.nbaprofiler - NBAProgramPermissions: Status - SUCCESS
+2025-09-19 15:33:13,759 - DEBUG - mcf.utils.runstats.statslogger - NBAProgramPermissions: adding stats for job_id: 11764
+2025-09-19 15:33:14,197 - INFO - mcf.utils.nbaprofiler - NBAProgramPermissions : Execution time - [00:00:44]
+2025-09-19 15:33:14,197 - INFO - mcf.utils.nbaprofiler - ============================ standardCampaignExclusions ============================
+2025-09-19 15:33:14,198 - INFO - mcf.utils.nbaprofiler - standardCampaignExclusions: Transforming dataframe (sequence: 4)
+2025-09-19 15:33:14,200 - INFO - mcf.components.filter.standardcampaignexclusions - cpl_global_exclusions_config
+2025-09-19 15:33:14,591 - INFO - mcf.components.filter.standardcampaignexclusions - Enrich the SDF to feed exclusion logic function
+2025-09-19 15:33:14,592 - INFO - mcf.components.filter.standardcampaignexclusions - Filter campaign json exclusion tags from mysql config table
+2025-09-19 15:33:14,604 - INFO - mcf.components.filter.standardcampaignexclusions - Processing enrichment-source table : cpl_sim_aet_hcb_prod.cpl_enrich_membership
+2025-09-19 15:33:14,606 - INFO - mcf.components.filter.standardcampaignexclusions - Prepare case statement to run against spark SDF
+2025-09-19 15:33:14,614 - INFO - mcf.components.filter.standardcampaignexclusions -  Case  when cust_subseg_cd IN ('SH','AGB','JCA') then 'Y'   when group_nbr IN ('00475034') then 'Y'   when ps_unique_id IN (122244272,158449,116725182,122784368,121320408,121899179,100246909,102332545,102217555,90021072,93607700,93971526,102272768,185266,93813577,54732,14535283,91066474,91838783,155744,95826447,39720,279439,279687,54795,132949,14421212,176928,98533722,102381747,46547,14698211,81758935,82737206,93627085,93637103,85242730,87831736,80817834,84437601,90207275,11684676,103471041,92588,83976609,93581640,87100892,100584160,97651128,191828,84200683,88177277,80633099,93901053,97674661,97161146,105340598,84313198,85961989,10068853,100544400,96313054,93639150,60808,95692980,121734,103074859,4060,15459132,81713465,89921267,102958864,288789,85178518,117359,22424,61763,81763814,96187238,96561556,97224213,100353055,103091549,103296292,104052507,104966748,104989915,105227306,105659958,106607619,106444909,101211532,105954041,107318771,107203662,227783,106453949,106680980,106905338,98634628,88174198,108066199,107782860,108253629,11279117,108894798,108001934,109051743,108921501,108878730,15178315,109097497,109840232,109918270,12596845,109872665,83978888,94031497,101054229,109051638,109508293,109628953,109918979,109944433,110141659,110260770,110611932,168085,81486457,82500930,91053108,94280834,109872620,112472396,113055139,113055711,113276040,113387673,113427108,113621519,113782810,92029440,92926689,114586756,114579848,114636073,114636075,115650591,10022800,116202054,116276265,97410449,94530497,99789468,116763241,105227306,117128966,118062521,118933258,118962714,119002063,11721235,86072348,92908572,1162867028,95772845,114352523,109503372,116912790,121054516,120688437,194367) then 'Y'  else 'N' end as cpl_sim_aet_hcb_prod_cpl_enrich_membership_priority
+2025-09-19 15:33:14,614 - INFO - mcf.components.filter.standardcampaignexclusions - Fetch the data from source enrichment table
+2025-09-19 15:33:15,162 - INFO - mcf.components.filter.standardcampaignexclusions - SDF Left join with source enrichment table
+2025-09-19 15:33:15,183 - INFO - mcf.components.filter.standardcampaignexclusions - ['individual_id', 'fund_ctg_cd', 'y_proba', 'run_datetime', 'ca_dsnp_ind', 'run_date', 'ext_src_uuid', 'oppty_id', 'product_ln_cd', 'group_nbr', 'awv_ape_elig_ind', 'cust_subseg_cd', 'colo_elig_ind', 'proxy_id', 'product_type_cd', 'ps_elig_ind', 'diabetes_ind', 'model_id', 'y_pred', 'psuid', 'all_vax_elig_ind', 'dia_elig_ind', 'birth_gender_source', 'reporting_ctg_cd', 'business_ln_cd', 'opt_in_elig_ind', 'ca_hmo_ind', 'pbp', 'uuid', 'plan_carrier_id', 'birth_date', 'contract_number', 'segment_status', 'ext_src_nm', 'hhv_elig_ind', 'ps_unique_id', 'hra_elig_ind', 'y_id', 'tenant', 'member_id', 'market', 'group_type', 'custom_atts', 'allied_dm', 'global_sfmc_medicare_email', 'cpl_sim_aet_hcb_prod_cpl_enrich_membership_individual_id', 'cpl_sim_aet_hcb_prod_cpl_enrich_membership_ps_unique_id', 'cpl_sim_aet_hcb_prod_cpl_enrich_membership_cust_subseg_cd', 'cpl_sim_aet_hcb_prod_cpl_enrich_membership_group_nbr', 'cpl_sim_aet_hcb_prod_cpl_enrich_membership_priority']
+2025-09-19 15:33:15,184 - INFO - mcf.components.filter.standardcampaignexclusions - Column already exist in SDF ps_unique_id
+2025-09-19 15:33:15,210 - INFO - mcf.components.filter.standardcampaignexclusions - Column already exist in SDF cust_subseg_cd
+2025-09-19 15:33:15,230 - INFO - mcf.components.filter.standardcampaignexclusions - Column already exist in SDF group_nbr
+2025-09-19 15:33:15,265 - INFO - mcf.components.filter.standardcampaignexclusions - Processing enrichment-source table : cpl_aet_hcb_prod.cpl_enrich_membership
+2025-09-19 15:33:15,266 - INFO - mcf.components.filter.standardcampaignexclusions - Prepare case statement to run against spark SDF
+2025-09-19 15:33:15,270 - INFO - mcf.components.filter.standardcampaignexclusions -  Case  when ps_unique_id IN (123352647,123760897,116867028,123539769) then 'Y'  else 'N' end as cpl_aet_hcb_prod_cpl_enrich_membership_priority
+2025-09-19 15:33:15,271 - INFO - mcf.components.filter.standardcampaignexclusions - Fetch the data from source enrichment table
+2025-09-19 15:33:15,643 - INFO - mcf.components.filter.standardcampaignexclusions - SDF Left join with source enrichment table
+2025-09-19 15:33:15,660 - INFO - mcf.components.filter.standardcampaignexclusions - ['individual_id', 'fund_ctg_cd', 'y_proba', 'run_datetime', 'ca_dsnp_ind', 'run_date', 'ext_src_uuid', 'oppty_id', 'product_ln_cd', 'group_nbr', 'awv_ape_elig_ind', 'cust_subseg_cd', 'colo_elig_ind', 'proxy_id', 'product_type_cd', 'ps_elig_ind', 'diabetes_ind', 'model_id', 'y_pred', 'psuid', 'all_vax_elig_ind', 'dia_elig_ind', 'birth_gender_source', 'reporting_ctg_cd', 'business_ln_cd', 'opt_in_elig_ind', 'ca_hmo_ind', 'pbp', 'uuid', 'plan_carrier_id', 'birth_date', 'contract_number', 'segment_status', 'ext_src_nm', 'hhv_elig_ind', 'ps_unique_id', 'hra_elig_ind', 'y_id', 'tenant', 'member_id', 'market', 'group_type', 'custom_atts', 'allied_dm', 'global_sfmc_medicare_email', 'cpl_aet_hcb_prod_cpl_enrich_membership_individual_id', 'cpl_aet_hcb_prod_cpl_enrich_membership_ps_unique_id', 'cpl_aet_hcb_prod_cpl_enrich_membership_priority']
+2025-09-19 15:33:15,660 - INFO - mcf.components.filter.standardcampaignexclusions - Column already exist in SDF ps_unique_id
+2025-09-19 15:33:46,491 - INFO - mcf.utils.nbaprofiler - Applied Exclusion tag names : ['exclude_International', 'exclude_JCA', 'exclude_StudentHealth', 'exclude_YHP', 'exclude_HVs']
+2025-09-19 15:33:46,491 - WARNING - mcf.utils.nbaprofiler - Ignored Exclusion tag names : ['exclude_COVID_States', 'exclude_Indemnity', 'exclude_medicare', 'exclude_self_insured', 'exclude_hospice', 'exclude_SmallGroup', 'exclude_coventry', 'exclude_non_commercial', 'exclude_HVs_Retired', 'exclude_JVs', 'exclude_NoRTV', 'exclude_DSNP', 'exclude_long_term_care', 'exclude_minors', 'exclude_FED', 'exclude_CA_HMO', 'exclude_Inelig_States', 'exclude_SI_Plans']
+2025-09-19 15:33:46,551 - DEBUG - mcf.utils.nbaprofiler - standardCampaignExclusions: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_standardCampaignExclusions_11764_seq_6_tmp)
+2025-09-19 15:34:42,404 - INFO - mcf.utils.nbaprofiler - standardCampaignExclusions: Validating dataframe
+2025-09-19 15:34:42,404 - INFO - mcf.utils.nbaprofiler - standardCampaignExclusions: Current row count: [481,503] Previous row count: [481,503]
+2025-09-19 15:34:42,406 - INFO - mcf.utils.nbaprofiler - standardCampaignExclusions: Status - SUCCESS
+2025-09-19 15:34:42,406 - DEBUG - mcf.utils.runstats.statslogger - standardCampaignExclusions: adding stats for job_id: 11764
+2025-09-19 15:34:42,867 - INFO - mcf.utils.nbaprofiler - standardCampaignExclusions : Execution time - [00:01:28]
+2025-09-19 15:34:42,868 - INFO - mcf.utils.nbaprofiler - ============================ NBAFilterMembershipInfo ============================
+2025-09-19 15:34:42,869 - INFO - mcf.utils.runstats.criteria_info - The NBAFilterMembershipInfo component criteria is --> size(exclusions) ==0
+2025-09-19 15:34:42,869 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Transforming dataframe (sequence: 5)
+2025-09-19 15:34:42,998 - DEBUG - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBAFilterMembershipInfo_11764_seq_7_tmp)
+2025-09-19 15:35:25,961 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Validating dataframe
+2025-09-19 15:35:25,961 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Current row count: [481,503] Previous row count: [481,503]
+2025-09-19 15:35:25,962 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Status - SUCCESS
+2025-09-19 15:35:25,962 - DEBUG - mcf.utils.runstats.statslogger - NBAFilterMembershipInfo: adding stats for job_id: 11764
+2025-09-19 15:35:26,215 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo : Execution time - [00:00:43]
+2025-09-19 15:35:26,216 - INFO - mcf.utils.nbaprofiler - ============================ NBAFilterMembershipInfo ============================
+2025-09-19 15:35:26,217 - INFO - mcf.utils.runstats.criteria_info - The NBAFilterMembershipInfo component criteria is --> allied_dm = true or global_sfmc_medicare_email = true
+2025-09-19 15:35:26,217 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Transforming dataframe (sequence: 6)
+2025-09-19 15:35:26,319 - DEBUG - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBAFilterMembershipInfo_11764_seq_8_tmp)
+2025-09-19 15:36:08,012 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Validating dataframe
+2025-09-19 15:36:08,012 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Current row count: [481,183] Previous row count: [481,503]
+2025-09-19 15:36:08,014 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Status - SUCCESS
+2025-09-19 15:36:08,014 - DEBUG - mcf.utils.runstats.statslogger - NBAFilterMembershipInfo: adding stats for job_id: 11764
+2025-09-19 15:36:08,316 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo : Execution time - [00:00:41]
+2025-09-19 15:36:08,316 - INFO - mcf.utils.nbaprofiler - ============================ NBASegmentationData ============================
+2025-09-19 15:36:08,317 - INFO - mcf.utils.nbaprofiler - NBASegmentationData: Transforming dataframe (sequence: 7)
+2025-09-19 15:36:08,364 - INFO - mcf.components.segmentation.nbasegmentationdata - Executing sql statements:
+2025-09-19 15:36:08,364 - INFO - mcf.components.segmentation.nbasegmentationdata - select *, '1' as Segment_ID, 'Mid_Year_Group_DM_only' as Segment_Name, 1 as Cohort_ID from sdf where group_type = 'Group' and  (segment_status not in ('Group_HHV', 'Group_HHV_Expansion')) and  global_sfmc_medicare_email=false and allied_dm=true union select *, '2' as Segment_ID, 'Mid_Year_Group_EM_only' as Segment_Name, 1 as Cohort_ID from sdf where group_type = 'Group' and (segment_status not in ('Group_HHV','Group_HHV_Expansion')) and global_sfmc_medicare_email=true
+2025-09-19 15:36:08,582 - DEBUG - mcf.utils.nbaprofiler - NBASegmentationData: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBASegmentationData_11764_seq_9_tmp)
+2025-09-19 15:36:37,723 - INFO - mcf.utils.nbaprofiler - NBASegmentationData: Validating dataframe
+2025-09-19 15:36:37,723 - INFO - mcf.utils.nbaprofiler - NBASegmentationData: Current row count: [481,183] Previous row count: [481,183]
+2025-09-19 15:36:37,724 - INFO - mcf.utils.nbaprofiler - NBASegmentationData: Status - SUCCESS
+2025-09-19 15:36:37,725 - DEBUG - mcf.utils.runstats.statslogger - NBASegmentationData: adding stats for job_id: 11764
+2025-09-19 15:36:38,065 - INFO - mcf.utils.nbaprofiler - NBASegmentationData : Execution time - [00:00:29]
+2025-09-19 15:36:38,065 - INFO - mcf.utils.nbaprofiler - ============================ NBAFilterMembershipInfo ============================
+2025-09-19 15:36:38,066 - INFO - mcf.utils.runstats.criteria_info - The NBAFilterMembershipInfo component criteria is --> (cast(segment_id as int) between 1 and 2)
+2025-09-19 15:36:38,067 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Transforming dataframe (sequence: 8)
+2025-09-19 15:36:38,170 - DEBUG - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBAFilterMembershipInfo_11764_seq_10_tmp)
+2025-09-19 15:36:56,638 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Validating dataframe
+2025-09-19 15:36:56,638 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Current row count: [227,957] Previous row count: [481,183]
+2025-09-19 15:36:56,640 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo: Status - SUCCESS
+2025-09-19 15:36:56,640 - DEBUG - mcf.utils.runstats.statslogger - NBAFilterMembershipInfo: adding stats for job_id: 11764
+2025-09-19 15:36:56,952 - INFO - mcf.utils.nbaprofiler - NBAFilterMembershipInfo : Execution time - [00:00:18]
+2025-09-19 15:36:56,952 - INFO - mcf.utils.nbaprofiler - ============================ NBAExpDesignData ============================
+2025-09-19 15:36:56,953 - INFO - mcf.utils.nbaprofiler - NBAExpDesignData: Transforming dataframe (sequence: 9)
+2025-09-19 15:36:56,954 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting to process ExpDesign Build Steps!
+2025-09-19 15:36:56,955 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting Build Step --> PreProcessing!
+2025-09-19 15:36:56,997 - INFO - mcf.builder.builders.expdesign.modules.multiactionparser - Non Multiaction campaign
+2025-09-19 15:36:56,997 - INFO - mcf.builder.directors.helpers.builderprocessor - Completed Build Step --> PreProcessing!
+2025-09-19 15:36:56,998 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting Build Step --> Assignment!
+2025-09-19 15:36:57,035 - DEBUG - mcf.builder.builders.expdesign.buildsteps.assignment - Processing 'where' clause: [ Segment_ID = 1 ]
+2025-09-19 15:36:57,205 - DEBUG - mcf.builder.builders.expdesign.buildsteps.assignment - Processing 'where' clause: [ Segment_ID = 2 ]
+2025-09-19 15:36:57,357 - INFO - mcf.builder.builders.expdesign.buildsteps.assignment - ExpDesign Final Test Cell Count: 2
+2025-09-19 15:36:57,400 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc_Assignment_11764_seq_12_tmp [Big Query]
+2025-09-19 15:37:18,875 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc_Assignment_11764_seq_12_tmp [Big Query] - Done
+2025-09-19 15:37:19,207 - INFO - mcf.builder.directors.helpers.builderprocessor - Completed Build Step --> Assignment!
+2025-09-19 15:37:19,207 - INFO - mcf.builder.directors.helpers.builderprocessor - Finished Processing ExpDesign Build Steps!
+2025-09-19 15:37:22,822 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc__bqc_expdesign_post_process_temp_11764_seq_13_tmp_11764_seq_14_tmp [Big Query]
+2025-09-19 15:37:45,310 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc__bqc_expdesign_post_process_temp_11764_seq_13_tmp_11764_seq_14_tmp [Big Query] - Done
+2025-09-19 15:37:45,627 - INFO - mcf.builder.builders.expdesign.modules.writers.expdesignwriter - Executing Analytics --> Inserting into NAED!
+2025-09-19 15:37:50,051 - DEBUG - mcf.utils.insertanalytics - Inserting into naed table [BigQuery]...
+2025-09-19 15:37:50,395 - DEBUG - mcf.utils.bigquery_utils.spark_bigquery_api - Inserting data into BigQuery: cpl_sim_aet_hcb_prod.nba_analytics_exp_design ...
+2025-09-19 15:38:00,435 - DEBUG - mcf.utils.bigquery_utils.spark_bigquery_api - Inserting data into BigQuery: cpl_sim_aet_hcb_prod.nba_analytics_exp_design - Done
+2025-09-19 15:38:00,435 - DEBUG - mcf.utils.insertanalytics - Inserting into naed table [BigQuery]...Done
+2025-09-19 15:38:00,436 - DEBUG - mcf.utils.nbaprofiler - NBAExpDesignData: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBAExpDesignData_11764_seq_11_tmp)
+2025-09-19 15:38:22,622 - INFO - mcf.utils.nbaprofiler - NBAExpDesignData: Validating dataframe
+2025-09-19 15:38:22,622 - INFO - mcf.utils.nbaprofiler - NBAExpDesignData: Current row count: [227,957] Previous row count: [227,957]
+2025-09-19 15:38:22,623 - INFO - mcf.utils.nbaprofiler - NBAExpDesignData: Status - SUCCESS
+2025-09-19 15:38:22,623 - DEBUG - mcf.utils.runstats.statslogger - NBAExpDesignData: adding stats for job_id: 11764
+2025-09-19 15:38:22,919 - INFO - mcf.utils.nbaprofiler - NBAExpDesignData : Execution time - [00:01:25]
+2025-09-19 15:38:22,919 - INFO - mcf.utils.nbaprofiler - ============================ NBACampaignConfigData ============================
+2025-09-19 15:38:22,920 - INFO - mcf.utils.nbaprofiler - NBACampaignConfigData: Transforming dataframe (sequence: 10)
+2025-09-19 15:38:22,989 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting to process Campaign Config Steps!
+2025-09-19 15:38:22,989 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting Build Step --> PreProcessCampaignConfig!
+2025-09-19 15:38:23,089 - INFO - mcf.builder.builders.campaignconfig.modules.enrich_columns - Spanner query: select campaign_name,campaign_start_date, campaign_end_date, aetna_health_campaign_ind from nba_campaign_config where campaign_id = '129.15'
+2025-09-19 15:38:23,670 - INFO - mcf.builder.directors.helpers.builderprocessor - Completed Build Step --> PreProcessCampaignConfig!
+2025-09-19 15:38:23,670 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting Build Step --> ConfigureJourneys!
+2025-09-19 15:38:33,370 - INFO - mcf.builder.builders.campaignconfig.modules.process_recommender_properties - Test cells with recommender properties : []
+2025-09-19 15:38:33,439 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc_journey_df_temp_11764_seq_16_tmp [Big Query]
+2025-09-19 15:38:59,838 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc_journey_df_temp_11764_seq_16_tmp [Big Query] - Done
+2025-09-19 15:39:00,678 - DEBUG - mcf.builder.builders.campaignconfig.campaignconfig_writer - Inserting data into table: cpl_sim_aet_hcb_prod.journey_step...
+2025-09-19 15:39:01,018 - DEBUG - mcf.utils.bigquery_utils.spark_bigquery_api - Inserting data into BigQuery: cpl_sim_aet_hcb_prod.journey_step ...
+2025-09-19 15:39:09,554 - DEBUG - mcf.utils.bigquery_utils.spark_bigquery_api - Inserting data into BigQuery: cpl_sim_aet_hcb_prod.journey_step - Done
+2025-09-19 15:39:09,554 - DEBUG - mcf.builder.builders.campaignconfig.campaignconfig_writer - Insert completed
+2025-09-19 15:39:09,556 - INFO - mcf.builder.directors.helpers.builderprocessor - Completed Build Step --> ConfigureJourneys!
+2025-09-19 15:39:09,556 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting Build Step --> ApplyReachLogic!
+2025-09-19 15:39:10,795 - INFO - mcf.builder.builders.campaignconfig.buildsteps.apply_reach_logic - Skipping Reach Logic for current campaign. Reach Logic is only applied when using GenericExperimentConfig.
+2025-09-19 15:39:10,813 - INFO - mcf.builder.directors.helpers.builderprocessor - Completed Build Step --> ApplyReachLogic!
+2025-09-19 15:39:10,813 - INFO - mcf.builder.directors.helpers.builderprocessor - Starting Build Step --> FinalizeCampaignData!
+2025-09-19 15:39:11,651 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc_FinalizeCampaignData_11764_seq_17_tmp [Big Query]
+2025-09-19 15:39:40,521 - DEBUG - mcf.builder.common.modules.persistdata - Persisting into temp table cpl_sim_aet_hcb_prod._bqc_FinalizeCampaignData_11764_seq_17_tmp [Big Query] - Done
+2025-09-19 15:39:45,653 - INFO - mcf.utils.thresholdalert.thresholdnotification - Channel stats have been written.
+2025-09-19 15:39:45,653 - DEBUG - mcf.builder.builders.campaignconfig.modules.suppression - Intiating check for suppression..
+2025-09-19 15:39:46,082 - DEBUG - mcf.builder.builders.campaignconfig.modules.suppression - Completed check for suppression..
+2025-09-19 15:39:46,896 - DEBUG - mcf.builder.builders.campaignconfig.campaignconfig_writer - Insert completed
+2025-09-19 15:42:25,003 - INFO - mcf.builder.directors.helpers.builderprocessor - Completed Build Step --> FinalizeCampaignData!
+2025-09-19 15:42:25,004 - INFO - mcf.builder.directors.helpers.builderprocessor - Finished Processing Campaign Config Build Steps!
+2025-09-19 15:42:25,005 - DEBUG - mcf.utils.nbaprofiler - NBACampaignConfigData: Materializing dataframe (cache: cpl_sim_aet_hcb_prod._bqc_NBACampaignConfigData_11764_seq_15_tmp)
+2025-09-19 15:43:02,706 - INFO - mcf.utils.nbaprofiler - NBACampaignConfigData: Validating dataframe
+2025-09-19 15:43:02,707 - INFO - mcf.utils.nbaprofiler - NBACampaignConfigData: Current row count: [227,957]
+2025-09-19 15:43:02,708 - INFO - mcf.utils.nbaprofiler - Logging channel stats..
+2025-09-19 15:43:02,748 - DEBUG - mcf.utils.runstats.statslogger - Inserting into spanner nba_channel_stats table..
+2025-09-19 15:43:04,203 - DEBUG - mcf.utils.runstats.statslogger - Inserting into spanner nba_channel_stats table - Done
+2025-09-19 15:43:04,203 - INFO - mcf.utils.nbaprofiler - NBACampaignConfigData: Status - SUCCESS
+2025-09-19 15:43:04,204 - DEBUG - mcf.utils.runstats.statslogger - NBACampaignConfigData: adding stats for job_id: 11764
+2025-09-19 15:43:04,522 - INFO - mcf.utils.nbaprofiler - NBACampaignConfigData : Execution time - [00:04:41]
+2025-09-19 15:43:04,522 - INFO - mcf.core.runner - ============================ 'All modules completed successfully' ============================
+2025-09-19 15:43:04,523 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_exp_design_cache_union_11764_seq_1_tmp from cache
+2025-09-19 15:43:04,743 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBARetrieveData_11764_seq_2_tmp from cache
+2025-09-19 15:43:04,967 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NbaExclusionsTypeFilter_11764_seq_3_tmp from cache
+2025-09-19 15:43:05,230 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBAGenericEnrichment_11764_seq_4_tmp from cache
+2025-09-19 15:43:05,449 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBAProgramPermissions_11764_seq_5_tmp from cache
+2025-09-19 15:43:05,672 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_standardCampaignExclusions_11764_seq_6_tmp from cache
+2025-09-19 15:43:05,913 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBAFilterMembershipInfo_11764_seq_7_tmp from cache
+2025-09-19 15:43:06,115 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBAFilterMembershipInfo_11764_seq_8_tmp from cache
+2025-09-19 15:43:06,314 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBASegmentationData_11764_seq_9_tmp from cache
+2025-09-19 15:43:06,507 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBAFilterMembershipInfo_11764_seq_10_tmp from cache
+2025-09-19 15:43:06,744 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBAExpDesignData_11764_seq_11_tmp from cache
+2025-09-19 15:43:07,047 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_Assignment_11764_seq_12_tmp from cache
+2025-09-19 15:43:07,293 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_expdesign_post_process_temp_11764_seq_13_tmp from cache
+2025-09-19 15:43:07,528 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc__bqc_expdesign_post_process_temp_11764_seq_13_tmp_11764_seq_14_tmp from cache
+2025-09-19 15:43:07,751 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_NBACampaignConfigData_11764_seq_15_tmp from cache
+2025-09-19 15:43:07,954 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_journey_df_temp_11764_seq_16_tmp from cache
+2025-09-19 15:43:08,120 - INFO - mcf.utils.handletemptables - Evicting temp table : cpl_sim_aet_hcb_prod._bqc_FinalizeCampaignData_11764_seq_17_tmp from cache
+2025-09-19 15:43:08,382 - INFO - mcf.core.runner - Processing Complete
+2025-09-19 15:43:08,383 - DEBUG - mcf.utils.email.aggregationstats - Aggregation stats generation...
+2025-09-19 15:43:08,384 - INFO - mcf.utils.email.aggregationstats - Getting aggregated data from cpl_sim_aet_hcb_prod.nba_analytics_exp_design table [BQ]...
+2025-09-19 15:43:10,856 - INFO - mcf.utils.email.aggregationstats - Getting aggregated data from cpl_sim_aet_hcb_prod.nba_analytics_exp_design table [BQ] - Done
+2025-09-19 15:43:12,091 - DEBUG - mcf.utils.email.aggregationstats - Inserting into analytics_aggregate_stats table [Spanner]...
+2025-09-19 15:43:13,436 - DEBUG - mcf.utils.email.aggregationstats - Inserting into analytics_aggregate_stats table [Spanner] - Done
+2025-09-19 15:43:13,436 - DEBUG - mcf.utils.email.aggregationstats - Experiment stats generation...
+2025-09-19 15:43:13,438 - INFO - mcf.utils.email.aggregationstats - component_count: 2
+2025-09-19 15:43:13,455 - DEBUG - mcf.utils.email.aggregationstats - Successfully validated all Json Keys!
+2025-09-19 15:43:13,933 - DEBUG - mcf.utils.email.aggregationstats - Inserting into analytics_experiment_stats table [Spanner]...
+2025-09-19 15:43:15,257 - DEBUG - mcf.utils.email.aggregationstats - Inserting into analytics_experiment_stats table [Spanner] - Done
+2025-09-19 15:43:15,257 - DEBUG - mcf.utils.email.aggregationstats - Demographic stats generation...
+2025-09-19 15:43:15,259 - DEBUG - mcf.utils.email.aggregationstats - Getting demographic data from cpl_sim_aet_hcb_prod.nba_analytics_exp_design join with cpl_sim_aet_hcb_prod.cpl_enrich_demographics_vw table [BQ]...
+2025-09-19 15:43:21,800 - DEBUG - mcf.utils.email.aggregationstats - Getting demographic data from cpl_sim_aet_hcb_prod.nba_analytics_exp_design join with cpl_sim_aet_hcb_prod.cpl_enrich_demographics_vw table [BQ] - Done
+2025-09-19 15:43:22,275 - DEBUG - mcf.utils.email.aggregationstats - Inserting into analytics_demographic_stats table [Spanner]...
+2025-09-19 15:43:23,564 - DEBUG - mcf.utils.email.aggregationstats - Inserting into analytics_demographic_stats table [Spanner] - Done
+2025-09-19 15:43:23,565 - DEBUG - mcf.utils.email.aggregationstats - ... 
+ ===== To fetch aggregate reporting stat's for campaign_id - '129.15', please run the below queries. =====
+2025-09-19 15:43:23,566 - DEBUG - mcf.utils.email.aggregationstats - Aggregation Stats (Spanner): select * from analytics_aggregate_stats where job_id = 11764 and campaign_id = '129.15'
+2025-09-19 15:43:23,566 - DEBUG - mcf.utils.email.aggregationstats - Experiment Stats (Spanner): select * from analytics_experiment_stats where job_id = 11764 and campaign_id = '129.15'
+2025-09-19 15:43:23,567 - DEBUG - mcf.utils.email.aggregationstats - Demographic Stats (Spanner): select * from analytics_demographic_stats where job_id = 11764 and campaign_id = '129.15'
+2025-09-19 15:43:23,568 - INFO - mcf.core.runner - ... 
+ ===== To fetch job execution stat's for campaign_id - '129.15', please run the below queries. =====
+2025-09-19 15:43:23,568 - INFO - mcf.core.runner - Framework Stats (Spanner): select * from nba_framework_stats where job_id = 11764;
+2025-09-19 15:43:23,568 - INFO - mcf.core.runner - Component Stats (Spanner): select * from nba_component_stats where job_id = 11764 order by position;
+2025-09-19 15:43:23,569 - INFO - mcf.core.runner - Channel Stats (Spanner): select * from nba_framework_channel_stats where job_id = 11764;
+2025-09-19 15:43:23,569 - INFO - mcf.core.runner - ... 
+ ===== To fetch prcoessed data output for campaign_id - '129.15', please run the below queries. =====
+2025-09-19 15:43:23,569 - INFO - mcf.core.runner - Campaign Journey Output (Spanner): select * from campaign_run_member_journey_step where job_id = 11764 and campaign_id = 129.15; 
+2025-09-19 15:43:23,569 - INFO - mcf.core.runner - Exp Design Analytics (BigQuery): select * from nba_analytics_exp_design where run_date = '2025-09-19' and job_id = 11764 limit 10;
+2025-09-19 15:43:23,569 - INFO - mcf.core.runner - ... 
+2025-09-19 15:43:23,991 - INFO - mcf.core.runner - Total framework execution time: [00:14:50]
+2025-09-19 15:43:23,991 - INFO - mcf.core.runner - Generating email ...
+2025-09-19 15:43:26,650 - INFO - mcf.utils.email.htmlmaker - ******* make_channel_hist_stats_html ********
+2025-09-19 15:43:27,468 - INFO - mcf.utils.email.htmlmaker - ******* make_segment_stats_html ********
+2025-09-19 15:43:38,550 - INFO - mcf.utils.email.preprocessing - demographics df is 
+2025-09-19 15:43:39,593 - INFO - mcf.utils.email.preprocessing - enrich_age got called *************
+2025-09-19 15:43:39,607 - WARNING - mcf.utils.email.htmlmaker - Failed to generate segment information
+2025-09-19 15:43:39,608 - WARNING - mcf.utils.email.htmlmaker - name 'spark' is not defined
+2025-09-19 15:43:39,608 - INFO - mcf.utils.email.htmlmaker - ******* make_framework_stats_html ********
+2025-09-19 15:43:40,047 - INFO - mcf.utils.email.htmlmaker - ******* make_component_stats_html ********
+2025-09-19 15:43:40,513 - INFO - mcf.utils.email.htmlmaker - ******* make_mmt_stats_html ********
+2025-09-19 15:43:40,513 - INFO - mcf.utils.email.htmlmaker - Model ID list is 7812
+2025-09-19 15:43:40,947 - INFO - mcf.utils.email.htmlmaker - MMT_stats df    job_id model_id  ...           start_time             end_time
+0    5453     7812  ...  2025:09:19-08:14:33  2025:09:19-08:16:17
+
+[1 rows x 6 columns]
+2025-09-19 15:43:40,954 - INFO - mcf.utils.email.htmlmaker - MMT_stats df    job_id model_id  ...           start_time             end_time
+0    5453     7812  ...  2025:09:19-08:14:33  2025:09:19-08:16:17
+
+[1 rows x 6 columns]
+2025-09-19 15:43:40,960 - INFO - mcf.utils.email.htmlmaker - MMT_stats df    job_id model_id  ...           start_time             end_time
+0    5453     7812  ...  2025:09:19-08:14:33  2025:09:19-08:16:17
+
+[1 rows x 6 columns]
